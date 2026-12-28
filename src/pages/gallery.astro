@@ -187,7 +187,55 @@ import Layout from '../layouts/Layout.astro';
 		);
 	};
 
-	const getCaption = (resource: any, index: number) => {
+	type GalleryPhoto = {
+		public_id: string;
+		version?: number;
+		format?: string;
+		created_at?: string;
+		context?: {
+			custom?: { caption?: string; gallery_position?: unknown };
+			caption?: string;
+		};
+		metadata?: { caption?: string };
+	};
+
+	const orderPhotos = (resources: GalleryPhoto[]) => {
+		resources.sort((a, b) =>
+			new Date(a.created_at || 0).getTime() -
+			new Date(b.created_at || 0).getTime()
+		);
+
+		// Reserve exact positions first. The oldest upload wins a duplicate.
+		const positioned = new Map<number, GalleryPhoto>();
+		const remaining: GalleryPhoto[] = [];
+
+		for (const photo of resources) {
+			const value = photo.context?.custom?.gallery_position;
+			const position = typeof value === 'string' && /^\d+$/.test(value.trim())
+				? Number(value)
+				: value;
+
+			if (
+				typeof position === 'number' &&
+				Number.isInteger(position) &&
+				position >= 1 &&
+				position <= resources.length &&
+				!positioned.has(position)
+			) {
+				positioned.set(position, photo);
+			} else {
+				remaining.push(photo);
+			}
+		}
+
+		// Fill all unreserved slides in upload order.
+		let nextPhoto = 0;
+		return resources.map((_, index) =>
+			positioned.get(index + 1) ?? remaining[nextPhoto++]
+		);
+	};
+
+	const getCaption = (resource: GalleryPhoto, index: number) => {
 		return (
 			resource?.context?.custom?.caption ||
 			resource?.context?.caption ||
@@ -229,7 +277,7 @@ import Layout from '../layouts/Layout.astro';
 		}
 	};
 
-	const buildGallery = (resources: any[]) => {
+	const buildGallery = (resources: GalleryPhoto[]) => {
 		if (
 			!slidesContainer ||
 			!dotsContainer ||
@@ -358,21 +406,7 @@ import Layout from '../layouts/Layout.astro';
 				return;
 			}
 
-			/*
-				Show newest uploads first.
-			*/
-			resources.sort((a: any, b: any) => {
-				const first =
-					new Date(a.created_at || 0).getTime();
-
-				const second =
-					new Date(b.created_at || 0).getTime();
-
-				return first - second;
-			});
-			
-
-			buildGallery(resources);
+			buildGallery(orderPhotos(resources));
 		} catch (error) {
 			console.error(
 				'Unable to load Cloudinary gallery:',
