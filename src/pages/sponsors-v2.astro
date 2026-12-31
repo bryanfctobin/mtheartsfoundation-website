@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Sponsor {
+	name: string;
+	logo?: string;
+	description?: string;
+	links: { label: string; href: string }[];
+}
+
+const sponsors: Sponsor[] = Array.from({ length: 6 }, () => ({
+	name: 'Sponsor name',
+	links: [],
+}));
+
+const guide = '/MT-Hearts-Sponsorship-Guide-v3.pdf';
+---
+
+<Layout>
+	<div class="page">
+		<header class="header">
+			<div class="wrap"><a href="/">MT Hearts Foundation</a></div>
+		</header>
+		<main>
+			<section class="hero" aria-labelledby="title">
+				<div class="wrap">
+					<p class="event">MT Hearts Memorial 5K</p>
+					<h1 id="title">Meet our sponsors</h1>
+					<p class="lead">Thank you for helping bring our community together in memory of Marlene Tobin.</p>
+				</div>
+			</section>
+			<section class="directory wrap" aria-labelledby="directory-title">
+				<h2 id="directory-title">Race sponsors</h2>
+				<p class="preview">Preview placeholders. Sponsor names, logos, and links are pending.</p>
+				<ul class="sponsors" role="list">
+					{sponsors.map((sponsor) => (
+						<li class="sponsor">
+							<div class="logo">
+								{sponsor.logo ? <img src={sponsor.logo} alt="" loading="lazy" /> : <span>Logo placeholder</span>}
+							</div>
+							<div class="details">
+								<h3>{sponsor.name}</h3>
+								{sponsor.description && <p>{sponsor.description}</p>}
+								{sponsor.links.length ? (
+									<ul class="links" role="list">
+										{sponsor.links.map(({ label, href }) => (
+											<li><a href={href} aria-label={label + ' for ' + sponsor.name}>{label} <span aria-hidden="true">↗</span></a></li>
+										))}
+									</ul>
+								) : <p class="pending">Sponsor links pending</p>}
+							</div>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<footer class="footer">
+			<div class="wrap"><a href={guide}>Sponsorship information (PDF)</a></div>
+		</footer>
+	</div>
+</Layout>
+
+<style>
+	.page { background: #fff; color: #090909; font: 1rem/1.55 system-ui, sans-serif; }
+	.wrap { width: min(70rem, calc(100% - 2.5rem)); margin-inline: auto; }
+	.header, .footer { background: #090909; color: #eab0c1; padding-block: 1.1rem; }
+	.header a { font: 1.2rem Georgia, serif; }
+	a { color: inherit; text-underline-offset: .23em; }
+	a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+	.event { margin: 0 0 .6rem; font-size: .78rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+	h1, h2 { margin: 0; font: 400 2rem/1.08 Georgia, serif; }
+	h1 { font-size: clamp(2.55rem, 8vw, 6rem); letter-spacing: -.045em; }
+	h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+	.lead { max-width: 40rem; margin: 1rem 0 0; }
+	.directory { padding-block: clamp(2rem, 5vw, 4rem); }
+	.preview, .pending { color: #574b51; font-size: .875rem; }
+	.preview { margin: .55rem 0 1.4rem; }
+	.sponsors, .links { list-style: none; margin: 0; padding: 0; }
+	.logo { display: grid; place-items: center; min-height: 6rem; padding: .7rem; background: #f9eaf0; color: #574b51; text-align: center; font-size: .82rem; }
+	.logo img { display: block; width: 100%; height: 5rem; object-fit: contain; }
+	.details p { margin: .35rem 0 0; }
+	.links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .55rem; }
+	.links a { font-weight: 650; overflow-wrap: anywhere; }
+	.page { background: #fff8fb; }
+	.hero { background: #090909; color: #fff; padding-block: clamp(2rem, 5vw, 3.6rem); border-bottom: .4rem solid #eab0c1; }
+	.event { color: #eab0c1; }
+	.sponsors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+	.sponsor { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: 1rem; align-items: center; background: #fff; border: 1px solid #e8ccd6; border-radius: 1rem; padding: .75rem; }
+	.logo { border-radius: .6rem; }
+	.details { padding-block: .65rem; }
+	@media (max-width: 700px) { .sponsors { grid-template-columns: 1fr; } }
+</style>
