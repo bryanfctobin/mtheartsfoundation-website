@@ -13,6 +13,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 			</a>
 
 			<nav class="header-nav" aria-label="Main navigation">
+				<a href="#memorial-5k">Memorial 5K</a>
 				<a href="/gallery">Gallery</a>
 
 				<a
@@ -25,7 +26,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 
 		<main>
 			<!-- HERO -->
-			<section class="landing-page" aria-labelledby="page-title">
+			<section id="memorial-5k" class="landing-page" aria-labelledby="page-title">
 				<div class="hero-ribbon" aria-hidden="true">
 					<Image
 						src={mtnbcRibbon}
@@ -35,14 +36,13 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 				</div>
 
 				<div class="hero">
-					<h1 id="page-title">MT Hearts Foundation</h1>
+					<h1 id="page-title">MT Hearts Memorial 5K</h1>
 
 					<div class="event-details">
-						<p>
-							Join us Saturday, June 19, 2027, at Citrus High School in
-							Inverness for the inaugural MT Hearts Memorial 5K, featuring
-							a 5K Run, 1-Mile Walk, Kids Fun Run, and Virtual Race.
-						</p>
+						<p><time datetime="2027-06-19">Saturday, June 19, 2027</time></p>
+						<p>Citrus High School in Inverness, Florida</p>
+
+						<p class="registration-status">Registration now open</p>
 
 						<div class="hero-actions">
 							<a
@@ -51,7 +51,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								Race sign up
+								Register for the 5K
 							</a>
 							<a
 								class="cta-button donate-button"
@@ -62,6 +62,10 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 								Make a donation
 							</a>
 						</div>
+
+						<p class="race-options">
+							5K Run, 1-Mile Walk, Kids Fun Run, and Virtual Race
+						</p>
 					</div>
 				</div>
 			</section>
@@ -327,6 +331,8 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 		padding: clamp(4rem, 12vh, 8rem) 1.5rem 5rem;
 		overflow: hidden;
 		background: #eab0c1;
+		color: #090909;
+		scroll-margin-top: 70px;
 		text-align: center;
 	}
 
@@ -376,6 +382,17 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 		margin: 0.4rem 0;
 	}
 
+	.event-details .registration-status {
+		margin-top: 1.5rem;
+		font-size: 1.3rem;
+		font-weight: 700;
+	}
+
+	.event-details .race-options {
+		margin-top: 1.5rem;
+		font-size: 1.2rem;
+	}
+
 	/* CTA BUTTONS */
 
 	.hero-actions,
@@ -390,7 +407,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 	.hero-actions {
 		width: 100%;
 		max-width: 680px;
-		margin: 2.5rem auto 0;
+		margin: 0.75rem auto 0;
 	}
 
 	.mtnbc-actions {
@@ -437,26 +454,24 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 
 	.register-button {
 		border-color: #090909;
-		background: #ffffff;
-		color: #090909;
+		background: #090909;
+		color: #ffffff;
 	}
 
 	.register-button:hover {
-		border-color: #ffffff;
-		background: #090909;
-		color: #ffffff;
+		background: #333333;
 	}
 
 	.donate-button {
-		background: #090909;
-		color: #ffffff;
-		border-color: #ffffff;
+		background: transparent;
+		color: #090909;
+		border-color: #090909;
+		box-shadow: none;
 	}
 
 	.donate-button:hover {
-		background: #ffffff;
-		color: #090909;
-		border-color: #090909;
+		background: #090909;
+		color: #ffffff;
 	}
 
 	/* SHARED SECTION CONTENT */
@@ -664,12 +679,14 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 		}
 
 		.site-header {
-			gap: 0.75rem;
-			flex-wrap: wrap;
+			gap: 0.5rem;
+			flex-direction: column;
 		}
 
 		.header-nav {
-			gap: 1rem;
+			justify-content: center;
+			flex-wrap: wrap;
+			gap: 0.5rem 1rem;
 		}
 
 		.site-footer {
@@ -679,7 +696,8 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 
 		.landing-page {
 			min-height: calc(100svh - 58px);
-			padding: 2.25rem 1.25rem 3.5rem;
+			padding: 1.5rem 1.25rem 3.5rem;
+			scroll-margin-top: 7rem;
 		}
 
 		.hero-ribbon {
@@ -690,15 +708,20 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 		}
 
 		h1 {
-			font-size: clamp(2.75rem, 14vw, 4.25rem);
-			line-height: 0.95;
+			font-size: clamp(2.5rem, 12vw, 4.25rem);
+			line-height: 1.05;
 		}
 
 		.event-details {
-			margin-top: 1.75rem;
-			padding: 0 1rem;
-			font-size: 1.5rem;
-			line-height: 1.55;
+			margin-top: 1rem;
+			padding: 0;
+			font-size: 1.3rem;
+			line-height: 1.3;
+		}
+
+		.event-details .registration-status {
+			margin-top: 1rem;
+			font-size: 1.15rem;
 		}
 
 		.hero-actions,
@@ -709,7 +732,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 
 		.hero-actions {
 			max-width: 300px;
-			margin-top: 2rem;
+			margin-top: 0.65rem;
 			gap: 0.85rem;
 		}
 
