@@ -3,12 +3,12 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { sponsors } from '../data/sponsors';
 
-const guide = '/MT-Hearts-Sponsorship-Guide-v3.pdf';
+import { sponsorshipGuide } from '../data/foundation';
 ---
 
 <Layout>
 	<div class="page">
-		<header class="header">
+		<header class="header" data-original-sponsor-header>
 			<div class="wrap"><a href="/">MT Hearts Foundation</a></div>
 		</header>
 		<main>
@@ -40,7 +40,7 @@ const guide = '/MT-Hearts-Sponsorship-Guide-v3.pdf';
 			</section>
 		</main>
 		<footer class="footer">
-			<div class="wrap"><a href={guide}>Sponsorship information (PDF)</a></div>
+			<div class="wrap"><a href={sponsorshipGuide}>Sponsorship information (PDF)</a></div>
 		</footer>
 	</div>
 </Layout>

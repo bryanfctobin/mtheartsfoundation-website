@@ -1,0 +1,27 @@
+---
+import type { Campaign } from '../data/campaign';
+
+interface Props {
+	campaign: Campaign;
+}
+
+const { campaign } = Astro.props;
+---
+<section id="featured-campaign" class="campaign-feature" aria-labelledby="campaign-title">
+	<div class="preview-wrap campaign-inner">
+		<div>
+			<p id="memorial-5k" class="preview-eyebrow">{campaign.label}</p>
+			<h2 id="campaign-title">{campaign.title}</h2>
+			{campaign.date && <p class="campaign-date"><time datetime={campaign.date.iso}>{campaign.date.label}</time></p>}
+			{campaign.location && <p>{campaign.location}</p>}
+		</div>
+		<div class="campaign-details">
+			<p>{campaign.description}</p>
+			{campaign.note && <p class="campaign-note">{campaign.note}</p>}
+			<div class="preview-actions">
+				<a class="preview-button" href={campaign.primary.href}>{campaign.primary.label} <span aria-hidden="true">↗</span></a>
+				{campaign.secondary && <a class="preview-button preview-outline" href={campaign.secondary.href}>{campaign.secondary.label}</a>}
+			</div>
+		</div>
+	</div>
+</section>

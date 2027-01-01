@@ -1,0 +1,18 @@
+---
+import { contact, educationGuide, memorialVideo, sponsorshipGuide } from '../data/foundation';
+---
+<footer class="preview-footer" data-preview-only>
+	<div class="preview-wrap preview-footer-inner">
+		<div>
+			<a class="preview-footer-brand" href="/">MT Hearts Foundation</a>
+			<p>Citrus County, Florida</p>
+		</div>
+		<nav aria-label="Footer navigation">
+			<a href="/gallery">Gallery</a>
+			<a href={memorialVideo} target="_blank" rel="noopener noreferrer">Memorial video</a>
+			<a href={educationGuide} target="_blank" rel="noopener noreferrer">Our why (PDF)</a>
+			<a href={sponsorshipGuide} target="_blank" rel="noopener noreferrer">Sponsorship (PDF)</a>
+			<a href={contact}>Contact</a>
+		</nav>
+	</div>
+</footer>

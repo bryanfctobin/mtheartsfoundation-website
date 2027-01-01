@@ -1,3 +1,16 @@
+---
+import PreviewHeader from '../components/PreviewHeader.astro';
+import PreviewFooter from '../components/PreviewFooter.astro';
+import '../styles/theme-previews.css';
+
+interface Props {
+	home?: boolean;
+}
+
+const { home = false } = Astro.props;
+const themes = ['original', 'impact', 'community', 'momentum'];
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https://mtheartsfoundation.com');
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -5,11 +18,68 @@
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={canonical.href} />
 		<meta name="generator" content={Astro.generator} />
 		<title>MT Hearts Foundation</title>
+		<script define:vars={{ themes }}>
+			const query = new URLSearchParams(location.search);
+			if (query.has('theme')) {
+				const robots = document.createElement('meta');
+				robots.name = 'robots';
+				robots.content = 'noindex, follow';
+				document.head.append(robots);
+			}
+			const theme = query.get('theme');
+			if (themes.includes(theme)) {
+				document.documentElement.dataset.theme = theme;
+				if (theme !== 'original') document.documentElement.dataset.redesign = theme;
+			}
+		</script>
 	</head>
 	<body>
+		<PreviewHeader />
 		<slot />
+		<PreviewFooter />
+		<details class="theme-selector">
+			<summary>Theme preview</summary>
+			<nav aria-label="Choose a preview theme">
+				{themes.map(theme => <a href={`?theme=${theme}`} data-theme-choice={theme}>{theme}</a>)}
+				<a href={Astro.url.pathname} data-theme-choice="">Exit preview</a>
+			</nav>
+		</details>
+		<script define:vars={{ home }}>
+			const { theme, redesign } = document.documentElement.dataset;
+			if (theme) {
+				const page = new URL(location.href);
+				for (const link of document.querySelectorAll('a[href]')) {
+					if (link.hasAttribute('data-theme-choice')) {
+						const choice = link.dataset.themeChoice;
+						const destination = new URL(page);
+						if (choice) destination.searchParams.set('theme', choice);
+						else destination.searchParams.delete('theme');
+						link.href = destination.href;
+						if (choice === theme) link.setAttribute('aria-current', 'true');
+						continue;
+					}
+
+					const href = link.getAttribute('href');
+					if (!href || href.startsWith('#') || link.hasAttribute('download')) continue;
+					const destination = new URL(href, page);
+					// Internal Astro pages have clean paths. Leave PDFs, other files and offsite URLs alone.
+					if (destination.origin !== page.origin || /\.[^/]+\/?$/.test(destination.pathname)) continue;
+					destination.searchParams.set('theme', theme);
+					link.setAttribute('href', destination.pathname + destination.search + destination.hash);
+				}
+				if (redesign) {
+					if (home) document.querySelector('[data-original-home]').remove();
+					else {
+						const main = document.querySelector('main');
+						main.id = 'preview-main';
+						main.tabIndex = -1;
+					}
+				}
+			}
+		</script>
 	</body>
 </html>
 

@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import heart from '../assets/images/mt-heart-mark.png';
+import { foundationDonation } from '../data/foundation';
+---
+<header class="preview-header" data-preview-only>
+	<a class="preview-skip" href="#preview-main">Skip to content</a>
+	<div class="preview-wrap preview-nav-inner">
+		<a class="preview-brand" href="/">
+			<Image src={heart} width={66} alt="" loading="lazy" />
+			<span>MT Hearts <small>Foundation</small></span>
+		</a>
+		<nav aria-label="Main navigation">
+			<a href="/#mtnbc-title">Our mission</a>
+			<a href="/#featured-campaign">Campaign</a>
+			<a href="/#get-involved">Get involved</a>
+			<a href="/sponsors">Sponsors</a>
+		</nav>
+		<a class="preview-button preview-nav-donate" href={foundationDonation}>Donate <span aria-hidden="true">↗</span></a>
+	</div>
+</header>

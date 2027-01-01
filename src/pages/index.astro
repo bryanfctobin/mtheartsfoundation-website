@@ -1,23 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
+import PreviewHome from '../components/PreviewHome.astro';
+import { memorial5k } from '../data/campaign';
+import { contact, educationGuide, marleneStory, memorialVideo, remembrance, sponsorshipGuide } from '../data/foundation';
 
 import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 ---
 
-<Layout>
-	<div class="site">
+<Layout home>
+	<PreviewHome />
+	<div class="site" data-original-home>
 		<header class="site-header">
 			<a class="header-title" href="/">
 				MT Hearts Foundation
 			</a>
 
 			<nav class="header-nav" aria-label="Main navigation">
-				<a href="https://runsignup.com/Race/FL/Inverness/MTHeartsMemorial5K" target="_blank" rel="noopener noreferrer">Memorial 5K</a>
+				<a href={memorial5k.primary.href} target="_blank" rel="noopener noreferrer">Memorial 5K</a>
 				<a href="/gallery">Gallery</a>
 
 				<a
-					href="mailto:info@mtheartsfoundation.com?subject=MT%20Hearts%20Foundation"
+					href={contact}
 				>
 					Contact
 				</a>
@@ -36,18 +40,18 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 				</div>
 
 				<div class="hero">
-					<h1 id="page-title">MT Hearts Memorial 5K</h1>
+					<h1 id="page-title">{memorial5k.title}</h1>
 
 					<div class="event-details">
-						<p><time datetime="2027-06-19">Saturday, June 19, 2027</time></p>
-						<p>Citrus High School in Inverness, Florida</p>
+						<p><time datetime={memorial5k.date.iso}>{memorial5k.date.label}</time></p>
+						<p>{memorial5k.location}</p>
 
 						<p class="registration-status">Registration now open</p>
 
 						<div class="hero-actions">
 							<a
 								class="cta-button register-button"
-								href="https://runsignup.com/Race/FL/Inverness/MTHeartsMemorial5K"
+								href={memorial5k.primary.href}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
@@ -55,7 +59,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 							</a>
 							<a
 								class="cta-button donate-button"
-								href="https://runsignup.com/Race/Donate/FL/Inverness/MTHeartsMemorial5K"
+								href={memorial5k.secondary.href}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
@@ -64,7 +68,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 						</div>
 
 						<p class="race-options">
-							5K Run, 1-Mile Walk, Kids Fun Run, and Virtual Race
+							{memorial5k.description}
 						</p>
 					</div>
 				</div>
@@ -82,25 +86,11 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 					<h2 id="story-title">Marlene's Story</h2>
 
 					<div class="story-copy">
-						<p>
-							Marlene Tobin was born on June 30, 1960, in New York City
-							and later made her home in Inverness, Florida. A longtime
-							Citrus County educator, coach, mentor, athlete, and runner,
-							she placed family and community at the center of her life.
-						</p>
-
-						<p>
-							Marlene passed peacefully at home on June 11, 2026,
-							surrounded by her loving family and under the care of hospice.
-							MT Hearts Foundation was created in her memory to preserve her
-							legacy through fitness, service, and community and to carry
-							forward the strength, generosity, and compassion that defined
-							her life.
-						</p>
+						{marleneStory.map(paragraph => <p>{paragraph}</p>)}
 
 						<a
 							class="text-link"
-							href="https://chasdavis.com/wordpress/2026/06/11/marlene-tobin/"
+							href={remembrance}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -152,17 +142,14 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 						</p>
 
 						<p>
-							Registration is now open. Proceeds after expenses support
-							metastatic breast cancer research through METAvivor and
-							students and families at Hernando Elementary School, with
-							50% directed to each.
+							Registration is now open. {memorial5k.note}
 						</p>
 					</div>
 
 					<div class="mtnbc-actions">
 						<a
 							class="cta-button register-button"
-							href="https://runsignup.com/Race/FL/Inverness/MTHeartsMemorial5K"
+							href={memorial5k.primary.href}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -171,7 +158,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 
 						<a
 							class="cta-button donate-button"
-							href="https://runsignup.com/Race/Donate/FL/Inverness/MTHeartsMemorial5K"
+							href={memorial5k.secondary.href}
 							target="_blank"
 							rel="noopener noreferrer"
 						>
@@ -195,7 +182,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 							</a>
 							<a
 								class="cta-button donate-button"
-								href="/MT-Hearts-Sponsorship-Guide-v3.pdf"
+								href={sponsorshipGuide}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
@@ -209,7 +196,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 
 		<footer class="site-footer">
 			<a
-				href="https://bryantobin.com/marlene/"
+				href={memorialVideo}
 				target="_blank"
 				rel="noopener noreferrer"
 			>
@@ -221,14 +208,14 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 			</a>
 
 			<a
-				href="/MT-Hearts-MBC-mTNBC-Education-Trifold-v4.pdf"
+				href={educationGuide}
 				target="_blank"
 				rel="noopener noreferrer"
 			>
 				Our Why
 			</a>
 
-			<a href="/MT-Hearts-Sponsorship-Guide-v3.pdf" target="_blank" rel="noopener noreferrer">Sponsorship</a>
+			<a href={sponsorshipGuide} target="_blank" rel="noopener noreferrer">Sponsorship</a>
 		</footer>
 	</div>
 </Layout>
