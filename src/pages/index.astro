@@ -178,23 +178,31 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 							Donate
 						</a>
 					</div>
-					<div class="sponsorship-area">
-						<h3>Become a Sponsor</h3>
+					<section class="sponsorship-area" aria-labelledby="sponsorship-title">
+						<h3 id="sponsorship-title">Thank You to Our Sponsors</h3>
 
 						<p>
-							Help us honor Marlene's legacy and make a lasting
-							impact in our community by becoming a sponsor
-							of the MT Hearts Memorial 5K.
+							Thank you to the sponsors who support MT Hearts Foundation
+							and help bring our community together to honor Marlene at the
+							MT Hearts Memorial 5K.
 						</p>
 
-						<a
-							class="sponsorship-link"
-							href="/MT-Hearts-Sponsorship-Guide-v3.pdf" target="_blank" rel="noopener noreferrer"
-						>
-							View Sponsorship Guide
-							<span aria-hidden="true">→</span>
-						</a>
-					</div>
+						<p>Interested in sponsoring the 5K? Explore the opportunities in our sponsorship guide.</p>
+
+						<div class="sponsorship-actions">
+							<a class="cta-button register-button" href="/sponsors">
+								View Our Sponsors
+							</a>
+							<a
+								class="cta-button donate-button"
+								href="/MT-Hearts-Sponsorship-Guide-v3.pdf"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								View Sponsorship Guide
+							</a>
+						</div>
+					</section>
 				</div>
 			</section>
 		</main>
@@ -396,7 +404,8 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 	/* CTA BUTTONS */
 
 	.hero-actions,
-	.mtnbc-actions {
+	.mtnbc-actions,
+	.sponsorship-actions {
 		display: flex;
 		justify-content: center;
 		align-items: stretch;
@@ -459,10 +468,6 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 	}
 
 	.register-button:hover {
-		background: #333333;
-	}
-
-	.hero-actions .register-button:hover {
 		background: #ffffff;
 		color: #090909;
 	}
@@ -650,29 +655,6 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 		line-height: 1.5;
 	}
 
-	.sponsorship-link {
-		display: inline-flex;
-		justify-content: center;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.75rem 1.5rem;
-		border: 1px solid #090909;
-		border-radius: 999px;
-		color: #090909;
-		font-size: 1.15rem;
-		font-weight: 700;
-		text-decoration: none;
-		transition:
-			background 0.2s ease,
-			color 0.2s ease;
-	}
-
-	.sponsorship-link:hover,
-	.sponsorship-link:focus-visible {
-		background: #090909;
-		color: #ffffff;
-	}
-
 	/* MOBILE */
 
 	@media (max-width: 600px) {
@@ -734,7 +716,8 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 		}
 
 		.hero-actions,
-		.mtnbc-actions {
+		.mtnbc-actions,
+		.sponsorship-actions {
 			flex-direction: column;
 			align-items: center;
 		}
@@ -813,8 +796,7 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 			scroll-behavior: auto;
 		}
 
-		.cta-button,
-		.sponsorship-link {
+		.cta-button {
 			transition: none;
 		}
 	}
