@@ -69,7 +69,10 @@ html[data-redesign] body {
 }
 
 [data-redesign] [data-preview-only] { display: block; }
-[data-redesign] :is([data-original-home], [data-original-sponsor-header]) { display: none; }
+[data-redesign] [data-original-sponsor-header],
+html[data-theme="original"] .preview-home,
+[data-redesign="impact"] [data-photo-theme="momentum"],
+[data-redesign="momentum"] [data-photo-theme="impact"] { display: none; }
 [data-redesign] :focus-visible,
 .theme-selector :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 [data-redesign] :is(.preview-home, .preview-header, .preview-footer) a { text-underline-offset: .23em; }

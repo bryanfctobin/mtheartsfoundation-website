@@ -30,138 +30,119 @@ const priorities = [
 	{ name: 'Education', copy: 'Support the students, families and educators who make up the Citrus County education community.', href: contact, action: 'Ask about education initiatives' },
 ];
 ---
-<template id="foundation-home-preview">
-	<main class="preview-home" id="preview-main" tabindex="-1">
-		<section class="preview-hero" aria-labelledby="preview-headline">
-			<div class="preview-wrap preview-hero-inner">
-				<div class="preview-hero-copy">
-					<p class="preview-eyebrow">In loving memory of Marlene Tobin</p>
-					<h1 id="preview-headline">Rooted in Citrus County. <span>Here for each other.</span></h1>
-					<p class="preview-intro">We raise money and awareness for metastatic breast cancer and honor Marlene through service and education in Citrus County, Florida.</p>
-					{featuredCampaign.date && <p class="preview-hero-date"><time datetime={featuredCampaign.date.iso}>{featuredCampaign.date.label}</time></p>}
-					<div class="preview-actions">
-						<a class="preview-button" href="#featured-campaign">{featuredCampaign.title} <span aria-hidden="true">↓</span></a>
-						<a class="preview-text-link" href="#marlenes-story">Meet Marlene <span aria-hidden="true">→</span></a>
-					</div>
-				</div>
-				{photos.map(({ theme, hero }) => (
-					<figure class="preview-hero-photo" data-photo-theme={theme}>
-						<Image src={hero.photo} alt={hero.alt} width={1120} widths={[480, 720, 960, 1120]} sizes="(max-width: 760px) 100vw, 52vw" loading="lazy" />
-						<figcaption>{hero.caption}</figcaption>
-					</figure>
-				))}
-			</div>
-		</section>
-		<CampaignFeature campaign={featuredCampaign} />
-
-		<section class="preview-mission" aria-labelledby="mtnbc-title">
-			<div class="preview-wrap preview-mission-inner">
-				<div>
-					<p class="preview-eyebrow">Our mission</p>
-					<h2 id="mtnbc-title">Supporting the metastatic breast cancer community</h2>
-				</div>
-				<div class="preview-mission-copy">
-					<Image src={ribbon} width={72} alt="Metastatic breast cancer awareness ribbon" loading="lazy" />
-					<div>
-						<p>MT Hearts Foundation raises awareness of metastatic breast cancer and funds research through our annual fundraiser. Our year-round work carries forward Marlene’s commitment to her neighbors and to education.</p>
-						<a class="preview-text-link" href={educationGuide}>Read our education guide (PDF) <span aria-hidden="true">↗</span></a>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section class="preview-priorities" aria-labelledby="impact-title">
-			<div class="preview-wrap">
-				<h2 id="impact-title">Our work in Citrus County</h2>
-				<ul class="preview-priority-list">
-					{priorities.map(({ name, copy, href, action }) => (
-						<li>
-							<h3>{name}</h3>
-							<p>{copy}</p>
-							<a class="preview-text-link" href={href}>{action} <span aria-hidden="true">→</span></a>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
-
-		<section id="marlenes-story" class="preview-story" aria-labelledby="story-title">
-			<div class="preview-wrap preview-story-inner">
-				<Image src={storyPhoto} alt="Marlene Tobin with a race medal" widths={[360, 600, 720]} sizes="(max-width: 760px) 94vw, 38vw" loading="lazy" />
-				<div>
-					<p class="preview-eyebrow">In loving memory</p>
-					<h2 id="story-title">Marlene’s story</h2>
-					{marleneStory.map(paragraph => <p>{paragraph}</p>)}
-					<div class="preview-actions">
-						<a class="preview-text-link" href={remembrance} target="_blank" rel="noopener noreferrer">Read Marlene’s remembrance <span aria-hidden="true">↗</span></a>
-						<a class="preview-text-link" href="/gallery">View the gallery <span aria-hidden="true">→</span></a>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<section id="get-involved" class="preview-involvement" aria-labelledby="involvement-title">
-			<div class="preview-wrap preview-involvement-inner">
-				<div>
-					<p class="preview-eyebrow">Get involved</p>
-					<h2 id="involvement-title">Volunteer in Citrus County</h2>
-					<p>Join a monthly roadside cleanup or reach out about supporting local education and future fundraisers.</p>
-					<a class="preview-button" href={contact}>Contact us about volunteering <span aria-hidden="true">↗</span></a>
-				</div>
-				{photos.map(({ theme, involvement }) => (
-					<figure class="preview-involvement-photo" data-photo-theme={theme}>
-						<Image src={involvement.photo} alt={involvement.alt} width={960} widths={[480, 720, 960]} sizes="(max-width: 760px) 94vw, 46vw" loading="lazy" />
-						<figcaption>{involvement.caption}</figcaption>
-					</figure>
-				))}
-			</div>
-		</section>
-
-		<section class="preview-sponsors" aria-labelledby="sponsor-title">
-			<div class="preview-wrap">
-				<h2 id="sponsor-title">Thank you to our sponsors</h2>
-				<ul class="preview-sponsor-list">
-					{sponsors.map(sponsor => (
-						<li>
-							<a href={sponsor.website} aria-label={sponsor.name}>
-								<Image src={sponsor.image} width={320} alt="" loading="lazy" />
-							</a>
-						</li>
-					))}
-				</ul>
+<main class="preview-home" id="preview-main" tabindex="-1">
+	<section class="preview-hero" aria-labelledby="preview-headline">
+		<div class="preview-wrap preview-hero-inner">
+			<div class="preview-hero-copy">
+				<p class="preview-eyebrow">In loving memory of Marlene Tobin</p>
+				<h1 id="preview-headline">Rooted in Citrus County. <span>Here for each other.</span></h1>
+				<p class="preview-intro">We raise money and awareness for metastatic breast cancer and honor Marlene through service and education in Citrus County, Florida.</p>
+				{featuredCampaign.date && <p class="preview-hero-date"><time datetime={featuredCampaign.date.iso}>{featuredCampaign.date.label}</time></p>}
 				<div class="preview-actions">
-					<a class="preview-text-link" href="/sponsors">Meet our sponsors <span aria-hidden="true">→</span></a>
-					<a class="preview-text-link" href={sponsorshipGuide}>Sponsorship guide (PDF) <span aria-hidden="true">↗</span></a>
+					<a class="preview-button" href="#featured-campaign">{featuredCampaign.title} <span aria-hidden="true">↓</span></a>
+					<a class="preview-text-link" href="#marlenes-story">Meet Marlene <span aria-hidden="true">→</span></a>
 				</div>
 			</div>
-		</section>
+			{photos.map(({ theme, hero }) => (
+				<figure class="preview-hero-photo" data-photo-theme={theme}>
+					<Image src={hero.photo} alt={hero.alt} width={1120} widths={[480, 720, 960, 1120]} sizes="(max-width: 760px) 100vw, 52vw" loading={theme === 'impact' ? 'eager' : 'lazy'} fetchpriority={theme === 'impact' ? 'high' : undefined} />
+					<figcaption>{hero.caption}</figcaption>
+				</figure>
+			))}
+		</div>
+	</section>
+	<CampaignFeature campaign={featuredCampaign} />
 
-		<section class="preview-closing" aria-labelledby="closing-title">
-			<div class="preview-wrap">
-				<h2 id="closing-title">Help carry Marlene’s work forward</h2>
+	<section class="preview-mission" aria-labelledby="mtnbc-title">
+		<div class="preview-wrap preview-mission-inner">
+			<div>
+				<p class="preview-eyebrow">Our mission</p>
+				<h2 id="mtnbc-title">Supporting the metastatic breast cancer community</h2>
+			</div>
+			<div class="preview-mission-copy">
+				<Image src={ribbon} width={72} alt="Metastatic breast cancer awareness ribbon" loading="lazy" />
+				<div>
+					<p>MT Hearts Foundation raises awareness of metastatic breast cancer and funds research through our annual fundraiser. Our year-round work carries forward Marlene’s commitment to her neighbors and to education.</p>
+					<a class="preview-text-link" href={educationGuide}>Read our education guide (PDF) <span aria-hidden="true">↗</span></a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="preview-priorities" aria-labelledby="impact-title">
+		<div class="preview-wrap">
+			<h2 id="impact-title">Our work in Citrus County</h2>
+			<ul class="preview-priority-list">
+				{priorities.map(({ name, copy, href, action }) => (
+					<li>
+						<h3>{name}</h3>
+						<p>{copy}</p>
+						<a class="preview-text-link" href={href}>{action} <span aria-hidden="true">→</span></a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section id="marlenes-story" class="preview-story" aria-labelledby="story-title">
+		<div class="preview-wrap preview-story-inner">
+			<Image src={storyPhoto} alt="Marlene Tobin with a race medal" widths={[360, 600, 720]} sizes="(max-width: 760px) 94vw, 38vw" loading="lazy" />
+			<div>
+				<p class="preview-eyebrow">In loving memory</p>
+				<h2 id="story-title">Marlene’s story</h2>
+				{marleneStory.map(paragraph => <p>{paragraph}</p>)}
 				<div class="preview-actions">
-					<a class="preview-button" href={foundationDonation}>Make a donation <span aria-hidden="true">↗</span></a>
-					<a class="preview-button preview-outline" href={featuredCampaign.primary.href}>{featuredCampaign.primary.label}</a>
-					<a class="preview-text-link" href="#get-involved">Volunteer <span aria-hidden="true">→</span></a>
+					<a class="preview-text-link" href={remembrance} target="_blank" rel="noopener noreferrer">Read Marlene’s remembrance <span aria-hidden="true">↗</span></a>
+					<a class="preview-text-link" href="/gallery">View the gallery <span aria-hidden="true">→</span></a>
 				</div>
 			</div>
-		</section>
-	</main>
-</template>
+		</div>
+	</section>
 
-<script is:inline>
-	{
-		const theme = document.documentElement.dataset.redesign;
-		if (theme) {
-			const template = document.getElementById('foundation-home-preview');
-			const content = template.content.cloneNode(true);
-			for (const figure of content.querySelectorAll('[data-photo-theme]')) {
-				if (figure.dataset.photoTheme !== theme) figure.remove();
-			}
-			const hero = content.querySelector('.preview-hero-photo img');
-			hero.loading = 'eager';
-			hero.fetchPriority = 'high';
-			template.replaceWith(content);
-		}
-	}
-</script>
+	<section id="get-involved" class="preview-involvement" aria-labelledby="involvement-title">
+		<div class="preview-wrap preview-involvement-inner">
+			<div>
+				<p class="preview-eyebrow">Get involved</p>
+				<h2 id="involvement-title">Volunteer in Citrus County</h2>
+				<p>Join a monthly roadside cleanup or reach out about supporting local education and future fundraisers.</p>
+				<a class="preview-button" href={contact}>Contact us about volunteering <span aria-hidden="true">↗</span></a>
+			</div>
+			{photos.map(({ theme, involvement }) => (
+				<figure class="preview-involvement-photo" data-photo-theme={theme}>
+					<Image src={involvement.photo} alt={involvement.alt} width={960} widths={[480, 720, 960]} sizes="(max-width: 760px) 94vw, 46vw" loading="lazy" />
+					<figcaption>{involvement.caption}</figcaption>
+				</figure>
+			))}
+		</div>
+	</section>
+
+	<section class="preview-sponsors" aria-labelledby="sponsor-title">
+		<div class="preview-wrap">
+			<h2 id="sponsor-title">Thank you to our sponsors</h2>
+			<ul class="preview-sponsor-list">
+				{sponsors.map(sponsor => (
+					<li>
+						<a href={sponsor.website} aria-label={sponsor.name}>
+							<Image src={sponsor.image} width={320} alt="" loading="lazy" />
+						</a>
+					</li>
+				))}
+			</ul>
+			<div class="preview-actions">
+				<a class="preview-text-link" href="/sponsors">Meet our sponsors <span aria-hidden="true">→</span></a>
+				<a class="preview-text-link" href={sponsorshipGuide}>Sponsorship guide (PDF) <span aria-hidden="true">↗</span></a>
+			</div>
+		</div>
+	</section>
+
+	<section class="preview-closing" aria-labelledby="closing-title">
+		<div class="preview-wrap">
+			<h2 id="closing-title">Help carry Marlene’s work forward</h2>
+			<div class="preview-actions">
+				<a class="preview-button" href={foundationDonation}>Make a donation <span aria-hidden="true">↗</span></a>
+				<a class="preview-button preview-outline" href={featuredCampaign.primary.href}>{featuredCampaign.primary.label}</a>
+				<a class="preview-text-link" href="#get-involved">Volunteer <span aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</section>
+</main>

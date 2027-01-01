@@ -8,47 +8,147 @@ import { contact, educationGuide, marleneStory, memorialVideo, remembrance, spon
 import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 ---
 
-<Layout home>
+<Layout>
 	<PreviewHome />
-	<div class="site" data-original-home>
-		<header class="site-header">
-			<a class="header-title" href="/">
-				MT Hearts Foundation
-			</a>
-
-			<nav class="header-nav" aria-label="Main navigation">
-				<a href={memorial5k.primary.href} target="_blank" rel="noopener noreferrer">Memorial 5K</a>
-				<a href="/gallery">Gallery</a>
-
-				<a
-					href={contact}
-				>
-					Contact
+	<template id="original-home">
+		<link is:inline rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arizonia&amp;family=Cormorant+Garamond:wght@500;600;700&amp;display=swap" />
+		<div class="site">
+			<header class="site-header">
+				<a class="header-title" href="/">
+					MT Hearts Foundation
 				</a>
-			</nav>
-		</header>
 
-		<main>
-			<!-- HERO -->
-			<section id="memorial-5k" class="landing-page" aria-labelledby="page-title">
-				<div class="hero-ribbon" aria-hidden="true">
-					<Image
-						src={mtnbcRibbon}
-						alt=""
-						class="hero-ribbon-image"
-					/>
-				</div>
+				<nav class="header-nav" aria-label="Main navigation">
+					<a href={memorial5k.primary.href} target="_blank" rel="noopener noreferrer">Memorial 5K</a>
+					<a href="/gallery">Gallery</a>
 
-				<div class="hero">
-					<h1 id="page-title">{memorial5k.title}</h1>
+					<a
+						href={contact}
+					>
+						Contact
+					</a>
+				</nav>
+			</header>
 
-					<div class="event-details">
-						<p><time datetime={memorial5k.date.iso}>{memorial5k.date.label}</time></p>
-						<p>{memorial5k.location}</p>
+			<main>
+				<!-- HERO -->
+				<section id="memorial-5k" class="landing-page" aria-labelledby="page-title">
+					<div class="hero-ribbon" aria-hidden="true">
+						<Image
+							src={mtnbcRibbon}
+							alt=""
+							class="hero-ribbon-image"
+						/>
+					</div>
 
-						<p class="registration-status">Registration now open</p>
+					<div class="hero">
+						<h1 id="page-title">{memorial5k.title}</h1>
 
-						<div class="hero-actions">
+						<div class="event-details">
+							<p><time datetime={memorial5k.date.iso}>{memorial5k.date.label}</time></p>
+							<p>{memorial5k.location}</p>
+
+							<p class="registration-status">Registration now open</p>
+
+							<div class="hero-actions">
+								<a
+									class="cta-button register-button"
+									href={memorial5k.primary.href}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									Register for the 5K
+								</a>
+								<a
+									class="cta-button donate-button"
+									href={memorial5k.secondary.href}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									Make a donation
+								</a>
+							</div>
+
+							<p class="race-options">
+								{memorial5k.description}
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- MARLENE'S STORY -->
+				<section
+					id="marlenes-story"
+					class="story-section"
+					aria-labelledby="story-title"
+				>
+					<div class="content-container">
+						<p class="section-eyebrow">In Loving Memory</p>
+
+						<h2 id="story-title">Marlene's Story</h2>
+
+						<div class="story-copy">
+							{marleneStory.map(paragraph => <p>{paragraph}</p>)}
+
+							<a
+								class="text-link"
+								href={remembrance}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Read Marlene's remembrance
+								<span aria-hidden="true">→</span>
+							</a>
+						</div>
+
+						<div class="story-ribbon" aria-hidden="true">
+							<Image
+								src={mtnbcRibbon}
+								alt=""
+								class="story-ribbon-image"
+							/>
+						</div>
+					</div>
+				</section>
+
+				<!-- MTNBC -->
+				<section
+					class="mtnbc-section"
+					aria-labelledby="mtnbc-title"
+				>
+					<div class="mtnbc-stripe" aria-hidden="true"></div>
+
+					<div class="content-container mtnbc-content">
+						<div class="mtnbc-ribbon-wrap">
+							<Image
+								src={mtnbcRibbon}
+								alt="Metastatic breast cancer awareness ribbon"
+								class="mtnbc-ribbon-image"
+							/>
+						</div>
+
+						<p class="section-eyebrow">Our Purpose</p>
+
+						<h2 id="mtnbc-title">
+							Supporting the Metastatic Breast Cancer Community
+						</h2>
+
+						<div class="mtnbc-copy">
+							<p>
+								On Saturday, June 19, 2027, MT Hearts Foundation will host
+								the inaugural MT Hearts Memorial 5K at Citrus High School in
+								Inverness. Featuring a 5K Run, 1-Mile Walk, Kids Fun Run,
+								and Virtual Race, the event will bring runners, walkers,
+								families, and neighbors together to honor Marlene and support
+								causes close to her heart.
+							</p>
+
+							<p>
+								Registration is now open. {memorial5k.note}
+							</p>
+						</div>
+
+						<div class="mtnbc-actions">
 							<a
 								class="cta-button register-button"
 								href={memorial5k.primary.href}
@@ -57,172 +157,82 @@ import mtnbcRibbon from '../assets/images/mtnbc-ribbon.png';
 							>
 								Register for the 5K
 							</a>
+
 							<a
 								class="cta-button donate-button"
 								href={memorial5k.secondary.href}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
-								Make a donation
+								Donate
 							</a>
 						</div>
+						<section class="sponsorship-area" aria-labelledby="sponsorship-title">
+							<h3 id="sponsorship-title">Thank You to Our Sponsors</h3>
 
-						<p class="race-options">
-							{memorial5k.description}
-						</p>
+							<p>
+								Thank you to the sponsors who support MT Hearts Foundation
+								and help bring our community together to honor Marlene at the
+								MT Hearts Memorial 5K.
+							</p>
+
+							<p>Interested in sponsoring the 5K? Explore the opportunities in our sponsorship guide.</p>
+
+							<div class="sponsorship-actions">
+								<a class="cta-button register-button" href="/sponsors">
+									View Our Sponsors
+								</a>
+								<a
+									class="cta-button donate-button"
+									href={sponsorshipGuide}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									View Sponsorship Guide
+								</a>
+							</div>
+						</section>
 					</div>
-				</div>
-			</section>
+				</section>
+			</main>
 
-			<!-- MARLENE'S STORY -->
-			<section
-				id="marlenes-story"
-				class="story-section"
-				aria-labelledby="story-title"
-			>
-				<div class="content-container">
-					<p class="section-eyebrow">In Loving Memory</p>
+			<footer class="site-footer">
+				<a
+					href={memorialVideo}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Memorial Video
+				</a>
 
-					<h2 id="story-title">Marlene's Story</h2>
+				<a href="/gallery">
+					Gallery
+				</a>
 
-					<div class="story-copy">
-						{marleneStory.map(paragraph => <p>{paragraph}</p>)}
+				<a
+					href={educationGuide}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Our Why
+				</a>
 
-						<a
-							class="text-link"
-							href={remembrance}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Read Marlene's remembrance
-							<span aria-hidden="true">→</span>
-						</a>
-					</div>
-
-					<div class="story-ribbon" aria-hidden="true">
-						<Image
-							src={mtnbcRibbon}
-							alt=""
-							class="story-ribbon-image"
-						/>
-					</div>
-				</div>
-			</section>
-
-			<!-- MTNBC -->
-			<section
-				class="mtnbc-section"
-				aria-labelledby="mtnbc-title"
-			>
-				<div class="mtnbc-stripe" aria-hidden="true"></div>
-
-				<div class="content-container mtnbc-content">
-					<div class="mtnbc-ribbon-wrap">
-						<Image
-							src={mtnbcRibbon}
-							alt="Metastatic breast cancer awareness ribbon"
-							class="mtnbc-ribbon-image"
-						/>
-					</div>
-
-					<p class="section-eyebrow">Our Purpose</p>
-
-					<h2 id="mtnbc-title">
-						Supporting the Metastatic Breast Cancer Community
-					</h2>
-
-					<div class="mtnbc-copy">
-						<p>
-							On Saturday, June 19, 2027, MT Hearts Foundation will host
-							the inaugural MT Hearts Memorial 5K at Citrus High School in
-							Inverness. Featuring a 5K Run, 1-Mile Walk, Kids Fun Run,
-							and Virtual Race, the event will bring runners, walkers,
-							families, and neighbors together to honor Marlene and support
-							causes close to her heart.
-						</p>
-
-						<p>
-							Registration is now open. {memorial5k.note}
-						</p>
-					</div>
-
-					<div class="mtnbc-actions">
-						<a
-							class="cta-button register-button"
-							href={memorial5k.primary.href}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Register for the 5K
-						</a>
-
-						<a
-							class="cta-button donate-button"
-							href={memorial5k.secondary.href}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Donate
-						</a>
-					</div>
-					<section class="sponsorship-area" aria-labelledby="sponsorship-title">
-						<h3 id="sponsorship-title">Thank You to Our Sponsors</h3>
-
-						<p>
-							Thank you to the sponsors who support MT Hearts Foundation
-							and help bring our community together to honor Marlene at the
-							MT Hearts Memorial 5K.
-						</p>
-
-						<p>Interested in sponsoring the 5K? Explore the opportunities in our sponsorship guide.</p>
-
-						<div class="sponsorship-actions">
-							<a class="cta-button register-button" href="/sponsors">
-								View Our Sponsors
-							</a>
-							<a
-								class="cta-button donate-button"
-								href={sponsorshipGuide}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								View Sponsorship Guide
-							</a>
-						</div>
-					</section>
-				</div>
-			</section>
-		</main>
-
-		<footer class="site-footer">
-			<a
-				href={memorialVideo}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				Memorial Video
-			</a>
-
-			<a href="/gallery">
-				Gallery
-			</a>
-
-			<a
-				href={educationGuide}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				Our Why
-			</a>
-
-			<a href={sponsorshipGuide} target="_blank" rel="noopener noreferrer">Sponsorship</a>
-		</footer>
-	</div>
+				<a href={sponsorshipGuide} target="_blank" rel="noopener noreferrer">Sponsorship</a>
+			</footer>
+		</div>
+	</template>
+	<script is:inline>
+		{
+			if (document.documentElement.dataset.theme === 'original') {
+				const original = document.getElementById('original-home');
+				document.getElementById('preview-main').remove();
+				original.replaceWith(original.content);
+			}
+		}
+	</script>
 </Layout>
 
 <style>
-	@import url('https://fonts.googleapis.com/css2?family=Arizonia&family=Cormorant+Garamond:wght@500;600;700&display=swap');
-
 	/* GLOBAL */
 
 	:global(html) {
