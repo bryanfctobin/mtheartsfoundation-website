@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import impactPhoto from '../assets/images/gallery/race-2.jpg';
-import communityPhoto from '../assets/images/gallery/depot-gainesville.jpg';
-import momentumPhoto from '../assets/images/gallery/race-mom-friend.jpg';
+import familyPhoto from '../assets/images/gallery/depot-gainesville.jpg';
+import lynnePhoto from '../assets/images/gallery/race-mom-friend.jpg';
 import storyPhoto from '../assets/images/gallery/race-3.jpg';
 import ribbon from '../assets/images/mtnbc-ribbon.png';
 import { featuredCampaign } from '../data/campaign';
@@ -10,10 +9,19 @@ import { contact, educationGuide, foundationDonation, marleneStory, remembrance,
 import { sponsors } from '../data/sponsors';
 import CampaignFeature from './CampaignFeature.astro';
 
-const heroes = [
-	{ theme: 'impact', title: 'A legacy of care.', emphasis: 'A commitment to act.', photo: impactPhoto, alt: 'Marlene Tobin holding a race medal', caption: 'Marlene Tobin' },
-	{ theme: 'community', title: 'Rooted in Citrus County.', emphasis: 'Here for each other.', photo: communityPhoto, alt: 'A group sitting together at Depot Park in Gainesville', caption: 'From the Tobin family photo gallery' },
-	{ theme: 'momentum', title: 'Show up.', emphasis: 'Move what matters.', photo: momentumPhoto, alt: 'Marlene Tobin standing beside another runner at a race', caption: 'From the Tobin family photo gallery' },
+const family = {
+	photo: familyPhoto,
+	alt: 'Members of the Tobin family seated together at Depot Park',
+	caption: 'The Tobin family at Depot Park in Gainesville',
+};
+const runners = {
+	photo: lynnePhoto,
+	alt: 'Marlene Tobin standing beside Lynne Howard at a race',
+	caption: 'Marlene Tobin and Lynne Howard',
+};
+const photos = [
+	{ theme: 'impact', hero: family, involvement: runners },
+	{ theme: 'momentum', hero: runners, involvement: family },
 ];
 
 const priorities = [
@@ -24,26 +32,26 @@ const priorities = [
 ---
 <template id="foundation-home-preview">
 	<main class="preview-home" id="preview-main" tabindex="-1">
-		{heroes.map(({ theme, title, emphasis, photo, alt, caption }) => (
-			<section class="preview-hero" data-hero={theme} aria-labelledby={`headline-${theme}`}>
-				<div class="preview-wrap preview-hero-inner">
-					<div class="preview-hero-copy">
-						<p class="preview-eyebrow">In memory of Marlene Tobin</p>
-						<h1 id={`headline-${theme}`}>{title} <span>{emphasis}</span></h1>
-						<p class="preview-intro">We raise funds and awareness for metastatic breast cancer and honor Marlene through service and education in Citrus County, Florida.</p>
-						{featuredCampaign.date && <p class="preview-hero-date"><time datetime={featuredCampaign.date.iso}>{featuredCampaign.date.label}</time></p>}
-						<div class="preview-actions">
-							<a class="preview-button" href="#featured-campaign">{featuredCampaign.title} <span aria-hidden="true">↓</span></a>
-							<a class="preview-text-link" href="#marlenes-story">Meet Marlene <span aria-hidden="true">→</span></a>
-						</div>
+		<section class="preview-hero" aria-labelledby="preview-headline">
+			<div class="preview-wrap preview-hero-inner">
+				<div class="preview-hero-copy">
+					<p class="preview-eyebrow">In loving memory of Marlene Tobin</p>
+					<h1 id="preview-headline">Rooted in Citrus County. <span>Here for each other.</span></h1>
+					<p class="preview-intro">We raise money and awareness for metastatic breast cancer and honor Marlene through service and education in Citrus County, Florida.</p>
+					{featuredCampaign.date && <p class="preview-hero-date"><time datetime={featuredCampaign.date.iso}>{featuredCampaign.date.label}</time></p>}
+					<div class="preview-actions">
+						<a class="preview-button" href="#featured-campaign">{featuredCampaign.title} <span aria-hidden="true">↓</span></a>
+						<a class="preview-text-link" href="#marlenes-story">Meet Marlene <span aria-hidden="true">→</span></a>
 					</div>
-					<figure class="preview-hero-photo">
-						<Image src={photo} alt={alt} widths={[480, 720, 960]} sizes="(max-width: 760px) 94vw, 52vw" loading="lazy" />
-						<figcaption>{caption}</figcaption>
-					</figure>
 				</div>
-			</section>
-		))}
+				{photos.map(({ theme, hero }) => (
+					<figure class="preview-hero-photo" data-photo-theme={theme}>
+						<Image src={hero.photo} alt={hero.alt} width={1120} widths={[480, 720, 960, 1120]} sizes="(max-width: 760px) 100vw, 52vw" loading="lazy" />
+						<figcaption>{hero.caption}</figcaption>
+					</figure>
+				))}
+			</div>
+		</section>
 		<CampaignFeature campaign={featuredCampaign} />
 
 		<section class="preview-mission" aria-labelledby="mtnbc-title">
@@ -97,11 +105,15 @@ const priorities = [
 				<div>
 					<p class="preview-eyebrow">Get involved</p>
 					<h2 id="involvement-title">Volunteer in Citrus County</h2>
-				</div>
-				<div>
 					<p>Join a monthly roadside cleanup or reach out about supporting local education and future fundraisers.</p>
 					<a class="preview-button" href={contact}>Contact us about volunteering <span aria-hidden="true">↗</span></a>
 				</div>
+				{photos.map(({ theme, involvement }) => (
+					<figure class="preview-involvement-photo" data-photo-theme={theme}>
+						<Image src={involvement.photo} alt={involvement.alt} width={960} widths={[480, 720, 960]} sizes="(max-width: 760px) 94vw, 46vw" loading="lazy" />
+						<figcaption>{involvement.caption}</figcaption>
+					</figure>
+				))}
 			</div>
 		</section>
 
@@ -143,15 +155,12 @@ const priorities = [
 		if (theme) {
 			const template = document.getElementById('foundation-home-preview');
 			const content = template.content.cloneNode(true);
-			for (const hero of content.querySelectorAll('[data-hero]')) {
-				if (hero.dataset.hero === theme) {
-					const photo = hero.querySelector('img');
-					photo.loading = 'eager';
-					photo.fetchPriority = 'high';
-				} else {
-					hero.remove();
-				}
+			for (const figure of content.querySelectorAll('[data-photo-theme]')) {
+				if (figure.dataset.photoTheme !== theme) figure.remove();
 			}
+			const hero = content.querySelector('.preview-hero-photo img');
+			hero.loading = 'eager';
+			hero.fetchPriority = 'high';
 			template.replaceWith(content);
 		}
 	}

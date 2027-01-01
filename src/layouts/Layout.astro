@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { home = false } = Astro.props;
-const themes = ['original', 'impact', 'community', 'momentum'];
+const themes = ['original', 'impact', 'momentum'];
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https://mtheartsfoundation.com');
 ---
 <!doctype html>
@@ -29,7 +29,13 @@ const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', 'https:/
 				robots.content = 'noindex, follow';
 				document.head.append(robots);
 			}
-			const theme = query.get('theme');
+			let theme = query.get('theme');
+			if (theme === 'community') {
+				const destination = new URL(location.href);
+				destination.searchParams.set('theme', 'impact');
+				history.replaceState(history.state, '', destination);
+				theme = 'impact';
+			}
 			if (themes.includes(theme)) {
 				document.documentElement.dataset.theme = theme;
 				if (theme !== 'original') document.documentElement.dataset.redesign = theme;
