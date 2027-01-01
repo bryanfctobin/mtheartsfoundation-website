@@ -1,17 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-
-interface Sponsor {
-	name: string;
-	logo?: string;
-	description?: string;
-	links: { label: string; href: string }[];
-}
-
-const sponsors: Sponsor[] = Array.from({ length: 6 }, () => ({
-	name: 'Sponsor name',
-	links: [],
-}));
+import { sponsors } from '../data/sponsors';
 
 const guide = '/MT-Hearts-Sponsorship-Guide-v3.pdf';
 ---
@@ -31,23 +21,18 @@ const guide = '/MT-Hearts-Sponsorship-Guide-v3.pdf';
 			</section>
 			<section class="directory wrap" aria-labelledby="directory-title">
 				<h2 id="directory-title">Race sponsors</h2>
-				<p class="preview">Preview placeholders. Sponsor names, logos, and links are pending.</p>
 				<ul class="sponsors" role="list">
 					{sponsors.map((sponsor) => (
 						<li class="sponsor">
-							<div class="logo">
-								{sponsor.logo ? <img src={sponsor.logo} alt="" loading="lazy" /> : <span>Logo placeholder</span>}
-							</div>
+							<a class="logo" href={sponsor.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${sponsor.name} website (opens in a new tab)`}>
+								<Image src={sponsor.image} alt={sponsor.imageAlt} loading="lazy" />
+							</a>
 							<div class="details">
 								<h3>{sponsor.name}</h3>
-								{sponsor.description && <p>{sponsor.description}</p>}
-								{sponsor.links.length ? (
-									<ul class="links" role="list">
-										{sponsor.links.map(({ label, href }) => (
-											<li><a href={href} aria-label={label + ' for ' + sponsor.name}>{label} <span aria-hidden="true">↗</span></a></li>
-										))}
-									</ul>
-								) : <p class="pending">Sponsor links pending</p>}
+								<p>{sponsor.description}</p>
+								<a class="website" href={sponsor.website} target="_blank" rel="noopener noreferrer" aria-label={`Visit website for ${sponsor.name} (opens in a new tab)`}>
+									Visit Website <span aria-hidden="true">↗</span>
+								</a>
 							</div>
 						</li>
 					))}
@@ -73,22 +58,19 @@ const guide = '/MT-Hearts-Sponsorship-Guide-v3.pdf';
 	h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
 	.lead { max-width: 40rem; margin: 1rem 0 0; }
 	.directory { padding-block: clamp(2rem, 5vw, 4rem); }
-	.preview, .pending { color: #574b51; font-size: .875rem; }
-	.preview { margin: .55rem 0 1.4rem; }
-	.sponsors, .links { list-style: none; margin: 0; padding: 0; }
-	.logo { display: grid; place-items: center; min-height: 6rem; padding: .7rem; background: #f9eaf0; color: #574b51; text-align: center; font-size: .82rem; }
+	.directory h2 { margin-bottom: 1.4rem; }
+	.sponsors { list-style: none; margin: 0; padding: 0; }
+	.logo { display: grid; place-items: center; min-height: 6rem; padding: .7rem; background: #f9eaf0; }
 	.logo img { display: block; width: 100%; height: 5rem; object-fit: contain; }
 	.details p { margin: .35rem 0 0; }
-	.links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .55rem; }
-	.links a { font-weight: 650; overflow-wrap: anywhere; }
+	.website { display: inline-block; width: fit-content; margin-top: .55rem; font-weight: 650; overflow-wrap: anywhere; }
 	.hero { background: #eab0c1; text-align: center; padding-block: clamp(2.8rem, 7vw, 5.5rem); }
 	.lead { margin-inline: auto; }
 	.directory { text-align: center; }
-	.sponsors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+	.sponsors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 	.sponsor { border: 1px solid #e8ccd6; }
 	.logo { min-height: 8rem; }
 	.details { padding: 1rem; }
-	.links { justify-content: center; }
-	@media (max-width: 760px) { .sponsors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (max-width: 960px) { .sponsors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (max-width: 460px) { .sponsors { grid-template-columns: 1fr; } }
 </style>
